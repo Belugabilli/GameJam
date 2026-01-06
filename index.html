@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caravan Noir | Error 404: Team Not Found | Game Jam Jaipur 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0d0d17;
+            color: #e6e6e6;
+            overflow: hidden;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 82, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(44, 28, 82, 0.1) 0%, transparent 20%);
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 15px;
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: rgba(13, 13, 23, 0.8);
+            border: 1px solid #3a2c5e;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .game-subtitle {
+            font-size: 0.9rem;
+            color: #a0a0c0;
+            margin-top: -5px;
+        }
+        
+        .game-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-box {
+            background-color: #1a1a2e;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #d4af37;
+        }
+        
+        .game-content {
+            display: flex;
+            flex: 1;
+            gap: 15px;
+            overflow: hidden;
+        }
+        
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .crime-scene {
+            flex: 1;
+            background-color: rgba(13, 13, 23, 0.8);
+            border: 1px solid #3a2c5e;
+            border-radius: 8px;
+            padding: 20px;
+            overflow: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .crime-scene-title {
+            font-size: 1.3rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3a2c5e;
+            padding-bottom: 8px;
+        }
+        
+        .crime-scene-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .evidence-item {
+            background-color: #1a1a2e;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #5d3a9b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .evidence-item:hover {
+            background-color: #22223a;
+            transform: translateY(-2px);
+        }
+        
+        .evidence-name {
+            font-weight: bold;
+            color: #a78bfa;
+            margin-bottom: 5px;
+        }
+        
+        .evidence-desc {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+        }
+        
+        .caravan-view {
+            height: 180px;
+            background-color: rgba(13, 13, 23, 0.8);
+            border: 1px solid #3a2c5e;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .caravan-road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(to right, #2a2a3a, #3a3a4a, #2a2a3a);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .road-mark {
+            width: 20px;
+            height: 3px;
+            background-color: #d4af37;
+        }
+        
+        .caravan-wagons {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .wagon {
+            width: 80px;
+            height: 50px;
+            background-color: #3a2c5e;
+            border-radius: 5px;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .wagon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .wagon.active {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+            border: 1px solid #d4af37;
+        }
+        
+        .wagon-label {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #d4af37;
+        }
+        
+        .right-panel {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .npc-list {
+            flex: 1;
+            background-color: rgba(13, 13, 23, 0.8);
+            border: 1px solid #3a2c5e;
+            border-radius: 8px;
+            padding: 20px;
+            overflow: auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .npc-list-title {
+            font-size: 1.3rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3a2c5e;
+            padding-bottom: 8px;
+        }
+        
+        .npc-item {
+            background-color: #1a1a2e;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid #0f766e;
+        }
+        
+        .npc-item:hover {
+            background-color: #22223a;
+            transform: translateX(5px);
+        }
+        
+        .npc-item.suspect {
+            border-left-color: #b91c1c;
+        }
+        
+        .npc-name {
+            font-weight: bold;
+            color: #a78bfa;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .npc-role {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+        }
+        
+        .action-panel {
+            height: 200px;
+            background-color: rgba(13, 13, 23, 0.8);
+            border: 1px solid #3a2c5e;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .action-panel-title {
+            font-size: 1.3rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3a2c5e;
+            padding-bottom: 8px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 2px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        
+        .btn-interrogate {
+            background-color: #3a2c5e;
+            color: #e6e6e6;
+        }
+        
+        .btn-interrogate:hover {
+            background-color: #4a3c6e;
+        }
+        
+        .btn-accuse {
+            background-color: #b91c1c;
+            color: #e6e6e6;
+        }
+        
+        .btn-accuse:hover {
+            background-color: #d92525;
+        }
+        
+        .btn-examine {
+            background-color: #0f766e;
+            color: #e6e6e6;
+        }
+        
+        .btn-examine:hover {
+            background-color: #14918a;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #1a1a2e;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 10px;
+            padding: 30px;
+            border: 2px solid #3a2c5e;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .npc-details {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .npc-portrait {
+            width: 120px;
+            height: 120px;
+            background-color: #2a2a3a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 2px solid #3a2c5e;
+        }
+        
+        .npc-info {
+            flex: 1;
+        }
+        
+        .npc-story {
+            background-color: #22223a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .npc-goods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .good-item {
+            background-color: #2a2a3a;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #d4af37;
+            cursor: pointer;
+        }
+        
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .timer-bar {
+            width: 150px;
+            height: 10px;
+            background-color: #2a2a3a;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .timer-fill {
+            height: 100%;
+            background-color: #d4af37;
+            width: 100%;
+            transition: width 1s linear;
+        }
+        
+        .game-over-modal {
+            text-align: center;
+        }
+        
+        .game-over-title {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+        
+        .game-over-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .restart-btn {
+            background-color: #0f766e;
+            color: #e6e6e6;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+        
+        .accusation-modal {
+            text-align: center;
+        }
+        
+        .accuse-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .accuse-option {
+            background-color: #2a2a3a;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 150px;
+        }
+        
+        .accuse-option:hover {
+            background-color: #3a2c5e;
+            transform: scale(1.05);
+        }
+        
+        .team-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        .jam-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        .evidence-clue {
+            color: #d4af37;
+            font-style: italic;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .accusation-result {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .success {
+            background-color: rgba(21, 128, 61, 0.2);
+            color: #4ade80;
+            border: 1px solid #4ade80;
+        }
+        
+        .failure {
+            background-color: rgba(185, 28, 28, 0.2);
+            color: #f87171;
+            border: 1px solid #f87171;
+        }
+        
+        @media (max-width: 1024px) {
+            .game-content {
+                flex-direction: column;
+            }
+            
+            .right-panel {
+                width: 100%;
+                flex-direction: row;
+            }
+            
+            .npc-list, .action-panel {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div>
+                <div class="game-title">CARAVAN NOIR</div>
+                <div class="game-subtitle">A Detective Mystery & Social Deduction Game</div>
+            </div>
+            <div class="game-stats">
+                <div class="stat-box">
+                    <div>Distance to Crossroads</div>
+                    <div class="timer-container">
+                        <div class="timer">03:00</div>
+                        <div class="timer-bar">
+                            <div class="timer-fill" id="timerFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div>Caravan Members</div>
+                    <div id="memberCount">7/7</div>
+                </div>
+                <div class="stat-box">
+                    <div>Evidence Found</div>
+                    <div id="evidenceCount">0/5</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="left-panel">
+                <div class="crime-scene">
+                    <div class="crime-scene-title"><i class="fas fa-fingerprint"></i> CRIME SCENE - VICTIM: CARAVAN MASTER ALISTAIR</div>
+                    <div class="crime-scene-content" id="evidenceList">
+                        <!-- Evidence items will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="caravan-view">
+                    <div class="caravan-road">
+                        <div class="road-mark"></div>
+                        <div class="road-mark"></div>
+                        <div class="road-mark"></div>
+                        <div class="road-mark"></div>
+                        <div class="road-mark"></div>
+                    </div>
+                    <div class="caravan-wagons">
+                        <!-- Wagons will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <div class="npc-list">
+                    <div class="npc-list-title"><i class="fas fa-users"></i> CARAVAN TRAVELERS</div>
+                    <div id="npcList">
+                        <!-- NPC items will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="action-panel">
+                    <div class="action-panel-title"><i class="fas fa-cogs"></i> INVESTIGATION ACTIONS</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-interrogate" id="interrogateBtn"><i class="fas fa-comment"></i> INTERROGATE SELECTED</button>
+                        <button class="btn btn-examine" id="examineBtn"><i class="fas fa-search"></i> EXAMINE GOODS</button>
+                        <button class="btn btn-accuse" id="accuseBtn"><i class="fas fa-gavel"></i> MAKE ACCUSATION AT CROSSROADS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="jam-badge">Game Jam Jaipur 2026</div>
+        <div class="team-badge">Team Name - Error 404 : Team Not Found</div>
+    </div>
+    
+    <!-- NPC Interrogation Modal -->
+    <div class="modal" id="npcModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-title" id="npcModalTitle">Interrogation</div>
+            <div id="npcModalContent">
+                <!-- NPC details will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Accusation Modal -->
+    <div class="modal" id="accusationModal">
+        <div class="modal-content accusation-modal">
+            <div class="modal-title">ACCUSE THE KILLER</div>
+            <p>You've reached the crossroads. Accuse who you believe murdered the Caravan Master. Choose wisely!</p>
+            <div class="accuse-options" id="accuseOptions">
+                <!-- Accusation options will be dynamically added here -->
+            </div>
+            <p id="accusationWarning" style="color: #f87171; margin-top: 15px; display: none;">Wrong accusation will lead to exile of an innocent!</p>
+        </div>
+    </div>
+    
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content game-over-modal">
+            <div class="modal-title game-over-title" id="gameOverTitle">GAME OVER</div>
+            <div class="game-over-text" id="gameOverText"></div>
+            <button class="btn restart-btn" id="restartBtn">NEW JOURNEY</button>
+        </div>
+    </div>
+    
+    <!-- Accusation Result Modal -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content accusation-modal">
+            <div class="modal-title" id="resultTitle">ACCUSATION RESULT</div>
+            <div class="accusation-result" id="resultContent"></div>
+            <div id="resultText"></div>
+            <button class="btn restart-btn" id="continueBtn">CONTINUE JOURNEY</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            timeLeft: 180, // 3 minutes in seconds
+            timerInterval: null,
+            evidenceFound: 0,
+            totalEvidence: 5,
+            caravanMembers: 7,
+            selectedNPC: null,
+            killerIndex: null,
+            gameActive: true,
+            npcs: [],
+            evidence: [],
+            wagonCount: 5,
+            currentWagon: 0,
+            exiledCount: 0,
+            playerAccusations: []
+        };
+
+        // NPC Data Templates
+        const npcTemplates = [
+            { name: "SELENE", role: "Silk Merchant", portrait: "👩", color: "#0f766e" },
+            { name: "MALCOLM", role: "Weapons Trader", portrait: "👨", color: "#3a2c5e" },
+            { name: "ISABELLA", role: "Herbalist", portrait: "👩", color: "#7c3aed" },
+            { name: "RASHID", role: "Carpet Weaver", portrait: "👳", color: "#059669" },
+            { name: "VLADIMIR", role: "Spice Merchant", portrait: "🧔", color: "#b91c1c" },
+            { name: "ELARA", role: "Jeweler", portrait: "👩", color: "#d97706" },
+            { name: "THORIN", role: "Guard Captain", portrait: "🧔", color: "#1d4ed8" }
+        ];
+
+        // Evidence Templates
+        const evidenceTemplates = [
+            { name: "Bloodied Dagger", description: "Found near the victim's wagon. The hilt is wrapped in expensive silk.", clue: "Connects to a silk merchant or someone with access to fine fabrics." },
+            { name: "Torn Fabric Scrap", description: "Blue silk with a distinctive pattern caught on a wagon wheel.", clue: "Matches the pattern of fabrics traded by certain caravan members." },
+            { name: "Poison Vial", description: "Empty glass vial smelling of bitter almonds. Hidden under a spice crate.", clue: "Suggests knowledge of poisons or access to medical supplies." },
+            { name: "Mysterious Note", description: "A note with a threatening message: 'The debt will be collected at midnight'.", clue: "Implies a financial motive for the murder." },
+            { name: "Broken Lock", description: "The lock on the victim's strongbox was expertly picked.", clue: "Suggests someone with lockpicking skills or tools." },
+            { name: "Foreign Coin", description: "A coin from a distant kingdom not on the caravan's trade route.", clue: "Might belong to someone with unusual trade connections." },
+            { name: "Bloodstained Glove", description: "A leather glove with blood on the fingertips. Too small for the victim.", clue: "Likely belongs to the killer, left behind in haste." }
+        ];
+
+        // Goods Templates
+        const goodsTemplates = [
+            "Silk Bolts", "Spices", "Medicinal Herbs", "Jewelry", "Weapons", "Carpets", "Incense", "Tea", "Ceramics", "Perfumes"
+        ];
+
+        // Story Templates
+        const storyTemplates = [
+            "I was checking my inventory when I heard a commotion. By the time I arrived, it was too late.",
+            "I saw someone running from the master's wagon, but it was too dark to make out who it was.",
+            "I heard raised voices earlier that evening. The master was arguing with someone about money.",
+            "I was tending to my goods and didn't see anything unusual until the alarm was raised.",
+            "I noticed one of the wagons was out of position, but thought nothing of it at the time.",
+            "I was on watch duty, but stepped away for a moment to relieve myself. That's when it must have happened.",
+            "I've been with this caravan for three journeys. The master was always fair, I can't imagine why anyone would do this."
+        ];
+
+        // Initialize Game
+        function initGame() {
+            resetGameState();
+            generateNPCs();
+            generateEvidence();
+            renderNPCList();
+            renderEvidence();
+            renderWagons();
+            startTimer();
+            
+            // Set up event listeners
+            document.getElementById('interrogateBtn').addEventListener('click', openInterrogation);
+            document.getElementById('examineBtn').addEventListener('click', openExamination);
+            document.getElementById('accuseBtn').addEventListener('click', openAccusationModal);
+            document.getElementById('closeModal').addEventListener('click', closeModal);
+            document.getElementById('restartBtn').addEventListener('click', initGame);
+            document.getElementById('continueBtn').addEventListener('click', continueJourney);
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+            });
+            
+            // Display intro message
+            setTimeout(() => {
+                alert("Caravan Master Alistair has been murdered! The killer is among the travelers. You have until the next crossroads to solve the crime, or the killer will strike again!");
+            }, 500);
+        }
+
+        function resetGameState() {
+            gameState.timeLeft = 180;
+            gameState.evidenceFound = 0;
+            gameState.selectedNPC = null;
+            gameState.killerIndex = Math.floor(Math.random() * npcTemplates.length);
+            gameState.gameActive = true;
+            gameState.npcs = [];
+            gameState.evidence = [];
+            gameState.currentWagon = 0;
+            gameState.exiledCount = 0;
+            gameState.playerAccusations = [];
+            
+            // Reset UI
+            document.getElementById('evidenceCount').textContent = `0/${gameState.totalEvidence}`;
+            document.getElementById('memberCount').textContent = `7/7`;
+            document.getElementById('timerFill').style.width = '100%';
+            document.querySelectorAll('.wagon').forEach(w => w.classList.remove('active'));
+            if (document.querySelector('.wagon')) {
+                document.querySelector('.wagon').classList.add('active');
+            }
+            
+            // Clear any existing timer
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+        }
+
+        function generateNPCs() {
+            // Create a shuffled list of NPCs
+            const shuffledTemplates = [...npcTemplates].sort(() => Math.random() - 0.5);
+            
+            shuffledTemplates.forEach((template, index) => {
+                // Generate random goods (2-4 items)
+                const goodsCount = 2 + Math.floor(Math.random() * 3);
+                const goods = [];
+                for (let i = 0; i < goodsCount; i++) {
+                    const randomGood = goodsTemplates[Math.floor(Math.random() * goodsTemplates.length)];
+                    if (!goods.includes(randomGood)) {
+                        goods.push(randomGood);
+                    }
+                }
+                
+                // Generate random story
+                const story = storyTemplates[Math.floor(Math.random() * storyTemplates.length)];
+                
+                // Determine if this NPC is the killer
+                const isKiller = index === gameState.killerIndex;
+                
+                // Create NPC object
+                const npc = {
+                    ...template,
+                    id: index,
+                    goods: goods,
+                    story: story,
+                    isKiller: isKiller,
+                    isExiled: false,
+                    suspicion: isKiller ? Math.floor(Math.random() * 30) + 70 : Math.floor(Math.random() * 70),
+                    alibi: `Was ${isKiller ? 'alone in wagon' : 'with others'} at the time of the murder.`
+                };
+                
+                // Add killer-specific details
+                if (isKiller) {
+                    npc.motive = ["Debt", "Revenge", "Secret Identity", "Stolen Goods", "Blackmail"][Math.floor(Math.random() * 5)];
+                    npc.secret = `Has a hidden ${["weapon stash", "poison kit", "forged documents", "stolen jewelry"]} in their goods.`;
+                }
+                
+                gameState.npcs.push(npc);
+            });
+        }
+
+        function generateEvidence() {
+            // Select random evidence items
+            const shuffledEvidence = [...evidenceTemplates].sort(() => Math.random() - 0.5);
+            gameState.evidence = shuffledEvidence.slice(0, gameState.totalEvidence);
+            
+            // Connect evidence to NPCs (some evidence will point to the killer)
+            gameState.evidence.forEach((ev, index) => {
+                // Some evidence (about half) will point to the killer
+                if (index < Math.floor(gameState.totalEvidence / 2)) {
+                    ev.connectedNPC = gameState.npcs[gameState.killerIndex].name;
+                } else {
+                    // Other evidence points to random NPCs
+                    const randomNPC = gameState.npcs[Math.floor(Math.random() * gameState.npcs.length)];
+                    ev.connectedNPC = randomNPC.name;
+                }
+                
+                ev.found = false;
+            });
+        }
+
+        function renderNPCList() {
+            const npcList = document.getElementById('npcList');
+            npcList.innerHTML = '';
+            
+            gameState.npcs.forEach((npc, index) => {
+                if (npc.isExiled) return;
+                
+                const npcElement = document.createElement('div');
+                npcElement.className = `npc-item ${npc.isKiller ? 'suspect' : ''}`;
+                npcElement.dataset.id = index;
+                
+                npcElement.innerHTML = `
+                    <div class="npc-name">
+                        <span>${npc.name}</span>
+                        <span>${npc.isKiller ? '🔪' : ''}</span>
+                    </div>
+                    <div class="npc-role">${npc.role}</div>
+                    <div style="margin-top: 5px; font-size: 0.8rem; color: #d4af37;">
+                        Suspicion: ${npc.suspicion}%
+                    </div>
+                `;
+                
+                npcElement.addEventListener('click', () => {
+                    // Update selected NPC
+                    document.querySelectorAll('.npc-item').forEach(item => {
+                        item.style.backgroundColor = '';
+                    });
+                    npcElement.style.backgroundColor = '#2a2a3a';
+                    gameState.selectedNPC = index;
+                });
+                
+                npcList.appendChild(npcElement);
+            });
+            
+            // Select first NPC by default
+            if (gameState.npcs.length > 0 && document.querySelector('.npc-item')) {
+                document.querySelector('.npc-item').click();
+            }
+        }
+
+        function renderEvidence() {
+            const evidenceList = document.getElementById('evidenceList');
+            evidenceList.innerHTML = '';
+            
+            gameState.evidence.forEach((ev, index) => {
+                if (!ev.found) return;
+                
+                const evidenceElement = document.createElement('div');
+                evidenceElement.className = 'evidence-item';
+                evidenceElement.dataset.id = index;
+                
+                evidenceElement.innerHTML = `
+                    <div class="evidence-name">${ev.name}</div>
+                    <div class="evidence-desc">${ev.description}</div>
+                    <div class="evidence-clue">Clue: ${ev.clue}</div>
+                `;
+                
+                evidenceList.appendChild(evidenceElement);
+            });
+            
+            // Update evidence count
+            document.getElementById('evidenceCount').textContent = `${gameState.evidenceFound}/${gameState.totalEvidence}`;
+        }
+
+        function renderWagons() {
+            const wagonContainer = document.querySelector('.caravan-wagons');
+            wagonContainer.innerHTML = '';
+            
+            for (let i = 0; i < gameState.wagonCount; i++) {
+                const wagon = document.createElement('div');
+                wagon.className = `wagon ${i === gameState.currentWagon ? 'active' : ''}`;
+                wagon.dataset.index = i;
+                
+                // Determine wagon type based on index
+                const wagonTypes = ["Storage", "Living", "Trade", "Kitchen", "Armory"];
+                const wagonType = wagonTypes[i % wagonTypes.length];
+                
+                wagon.innerHTML = `<div class="wagon-label">${wagonType}</div>`;
+                
+                wagon.addEventListener('click', () => {
+                    gameState.currentWagon = i;
+                    document.querySelectorAll('.wagon').forEach(w => w.classList.remove('active'));
+                    wagon.classList.add('active');
+                    searchWagon();
+                });
+                
+                wagonContainer.appendChild(wagon);
+            }
+        }
+
+        function searchWagon() {
+            // Chance to find evidence when searching a wagon
+            if (gameState.evidenceFound < gameState.totalEvidence && Math.random() > 0.5) {
+                const unfoundEvidence = gameState.evidence.filter(ev => !ev.found);
+                if (unfoundEvidence.length > 0) {
+                    const randomEvidence = unfoundEvidence[Math.floor(Math.random() * unfoundEvidence.length)];
+                    randomEvidence.found = true;
+                    gameState.evidenceFound++;
+                    
+                    // Show found message
+                    alert(`You found evidence: ${randomEvidence.name}`);
+                    
+                    // Update display
+                    renderEvidence();
+                }
+            }
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            
+            gameState.timerInterval = setInterval(() => {
+                if (!gameState.gameActive) return;
+                
+                gameState.timeLeft--;
+                updateTimerDisplay();
+                
+                // Update timer bar
+                const percentage = (gameState.timeLeft / 180) * 100;
+                document.getElementById('timerFill').style.width = `${percentage}%`;
+                
+                // Time's up - crossroads reached
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    openAccusationModal();
+                }
+                
+                // Warning when time is running low
+                if (gameState.timeLeft === 60) {
+                    alert("One minute until the crossroads! Make your accusation soon!");
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(gameState.timeLeft / 60);
+            const seconds = gameState.timeLeft % 60;
+            document.querySelector('.timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function openInterrogation() {
+            if (gameState.selectedNPC === null) {
+                alert("Select a traveler to interrogate first!");
+                return;
+            }
+            
+            const npc = gameState.npcs[gameState.selectedNPC];
+            const modal = document.getElementById('npcModal');
+            const title = document.getElementById('npcModalTitle');
+            const content = document.getElementById('npcModalContent');
+            
+            title.textContent = `INTERROGATION: ${npc.name}`;
+            
+            let goodsHTML = '';
+            npc.goods.forEach(good => {
+                goodsHTML += `<div class="good-item">${good}</div>`;
+            });
+            
+            content.innerHTML = `
+                <div class="npc-details">
+                    <div class="npc-portrait" style="border-color: ${npc.color}">
+                        ${npc.portrait}
+                    </div>
+                    <div class="npc-info">
+                        <h3 style="color: ${npc.color}; margin-bottom: 10px">${npc.role}</h3>
+                        <p><strong>Alibi:</strong> ${npc.alibi}</p>
+                        <p><strong>Suspicion Level:</strong> ${npc.suspicion}%</p>
+                        ${npc.isKiller ? `<p><strong>Motive:</strong> ${npc.motive}</p>` : ''}
+                    </div>
+                </div>
+                
+                <div class="npc-story">
+                    <h4 style="color: #d4af37; margin-bottom: 10px">STORY</h4>
+                    <p>"${npc.story}"</p>
+                    ${npc.isKiller ? `<p style="margin-top: 10px; color: #f87171"><strong>Secret:</strong> ${npc.secret}</p>` : ''}
+                </div>
+                
+                <div>
+                    <h4 style="color: #d4af37; margin-bottom: 10px">GOODS CARRIED</h4>
+                    <div class="npc-goods">
+                        ${goodsHTML}
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function openExamination() {
+            if (gameState.selectedNPC === null) {
+                alert("Select a traveler to examine their goods first!");
+                return;
+            }
+            
+            const npc = gameState.npcs[gameState.selectedNPC];
+            
+            // Check if any evidence connects to this NPC
+            const connectedEvidence = gameState.evidence.filter(ev => 
+                ev.found && ev.connectedNPC === npc.name
+            );
+            
+            let resultMessage = '';
+            if (connectedEvidence.length > 0) {
+                resultMessage = `You found suspicious items in ${npc.name}'s goods!<br>`;
+                connectedEvidence.forEach(ev => {
+                    resultMessage += `- ${ev.name} connects to this traveler.<br>`;
+                });
+                
+                // Increase suspicion for this NPC
+                npc.suspicion = Math.min(100, npc.suspicion + 20);
+                renderNPCList();
+                
+                // Re-select the NPC
+                document.querySelectorAll('.npc-item').forEach((item, idx) => {
+                    if (parseInt(item.dataset.id) === gameState.selectedNPC) {
+                        item.click();
+                    }
+                });
+            } else {
+                resultMessage = `You thoroughly examine ${npc.name}'s goods but find nothing suspicious.`;
+                // Slightly decrease suspicion
+                npc.suspicion = Math.max(0, npc.suspicion - 5);
+                renderNPCList();
+                
+                // Re-select the NPC
+                document.querySelectorAll('.npc-item').forEach((item, idx) => {
+                    if (parseInt(item.dataset.id) === gameState.selectedNPC) {
+                        item.click();
+                    }
+                });
+            }
+            
+            alert(resultMessage);
+        }
+
+        function openAccusationModal() {
+            if (!gameState.gameActive) return;
+            
+            const modal = document.getElementById('accusationModal');
+            const optionsContainer = document.getElementById('accuseOptions');
+            
+            optionsContainer.innerHTML = '';
+            
+            // Create accusation options for each NPC
+            gameState.npcs.forEach((npc, index) => {
+                if (npc.isExiled) return;
+                
+                const option = document.createElement('div');
+                option.className = 'accuse-option';
+                option.innerHTML = `
+                    <div style="font-weight: bold; margin-bottom: 5px">${npc.name}</div>
+                    <div style="font-size: 0.9rem">${npc.role}</div>
+                    <div style="font-size: 0.8rem; margin-top: 5px; color: #d4af37">Suspicion: ${npc.suspicion}%</div>
+                `;
+                
+                option.addEventListener('click', () => makeAccusation(index));
+                optionsContainer.appendChild(option);
+            });
+            
+            modal.style.display = 'flex';
+            document.getElementById('accusationWarning').style.display = 'block';
+        }
+
+        function makeAccusation(npcIndex) {
+            closeModal();
+            
+            const accusedNPC = gameState.npcs[npcIndex];
+            const isCorrect = accusedNPC.isKiller;
+            
+            // Record the accusation
+            gameState.playerAccusations.push({
+                npc: accusedNPC.name,
+                correct: isCorrect,
+                time: gameState.timeLeft
+            });
+            
+            // Show result
+            const resultModal = document.getElementById('resultModal');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultContent = document.getElementById('resultContent');
+            const resultText = document.getElementById('resultText');
+            
+            if (isCorrect) {
+                resultTitle.textContent = "CORRECT ACCUSATION!";
+                resultContent.className = "accusation-result success";
+                resultContent.innerHTML = `
+                    <i class="fas fa-trophy" style="font-size: 2rem; margin-bottom: 10px"></i><br>
+                    ${accusedNPC.name} WAS THE KILLER!<br>
+                    The caravan is safe... for now.
+                `;
+                resultText.innerHTML = `
+                    <p>You've identified ${accusedNPC.name}, the ${accusedNPC.role.toLowerCase()}, as the killer.</p>
+                    <p>Motive: ${accusedNPC.motive}</p>
+                    <p>The killer is exiled from the caravan, and you continue your journey.</p>
+                `;
+                
+                // Game win
+                gameState.gameActive = false;
+                clearInterval(gameState.timerInterval);
+            } else {
+                resultTitle.textContent = "WRONG ACCUSATION!";
+                resultContent.className = "accusation-result failure";
+                resultContent.innerHTML = `
+                    <i class="fas fa-skull-crossbones" style="font-size: 2rem; margin-bottom: 10px"></i><br>
+                    ${accusedNPC.name} WAS INNOCENT!<br>
+                    They have been exiled.
+                `;
+                resultText.innerHTML = `
+                    <p>${accusedNPC.name} was innocent. They've been exiled from the caravan.</p>
+                    <p>The real killer remains aboard and will strike again.</p>
+                    <p>Your failure is remembered by the caravan.</p>
+                `;
+                
+                // Exile the innocent NPC
+                accusedNPC.isExiled = true;
+                gameState.exiledCount++;
+                gameState.caravanMembers--;
+                
+                // Update member count
+                document.getElementById('memberCount').textContent = `${gameState.caravanMembers}/7`;
+                
+                // If too many are exiled, killer wins
+                if (gameState.exiledCount >= 4) {
+                    setTimeout(() => {
+                        gameOver(false);
+                    }, 3000);
+                }
+                
+                // Continue journey with killer still aboard
+                gameState.timeLeft = 180;
+                updateTimerDisplay();
+                document.getElementById('timerFill').style.width = '100%';
+                
+                // Render NPC list again (without exiled NPC)
+                renderNPCList();
+            }
+            
+            resultModal.style.display = 'flex';
+        }
+
+        function continueJourney() {
+            closeModal();
+            
+            // Reset timer for next leg of journey
+            startTimer();
+            
+            // Check if we need to generate new evidence (for next murder)
+            if (!gameState.gameActive) return;
+            
+            // Add a new piece of evidence
+            if (gameState.evidenceFound < gameState.totalEvidence) {
+                const unfoundEvidence = evidenceTemplates.filter(ev => 
+                    !gameState.evidence.find(e => e.name === ev.name)
+                );
+                
+                if (unfoundEvidence.length > 0) {
+                    const newEvidence = unfoundEvidence[Math.floor(Math.random() * unfoundEvidence.length)];
+                    newEvidence.found = true;
+                    newEvidence.connectedNPC = gameState.npcs[gameState.killerIndex].name;
+                    gameState.evidence.push(newEvidence);
+                    gameState.evidenceFound++;
+                    gameState.totalEvidence++;
+                    
+                    alert(`A new piece of evidence has been discovered: ${newEvidence.name}`);
+                    renderEvidence();
+                }
+            }
+        }
+
+        function gameOver(win) {
+            gameState.gameActive = false;
+            clearInterval(gameState.timerInterval);
+            
+            const modal = document.getElementById('gameOverModal');
+            const title = document.getElementById('gameOverTitle');
+            const text = document.getElementById('gameOverText');
+            
+            if (win) {
+                title.textContent = "CARAVAN SAFE!";
+                text.innerHTML = `
+                    <p>You successfully identified the killer and saved the caravan!</p>
+                    <p>The journey continues with ${gameState.caravanMembers} remaining travelers.</p>
+                    <p>You made ${gameState.playerAccusations.length} accusation(s) with ${gameState.playerAccusations.filter(a => a.correct).length} correct.</p>
+                `;
+            } else {
+                title.textContent = "KILLER TRIUMPHS";
+                text.innerHTML = `
+                    <p>The killer has claimed too many victims!</p>
+                    <p>With ${gameState.exiledCount} innocent travelers exiled, the killer's identity remains hidden.</p>
+                    <p>The caravan is doomed to continue with a murderer in its midst.</p>
+                    <p style="margin-top: 20px">The killer was ${gameState.npcs[gameState.killerIndex].name}, the ${gameState.npcs[gameState.killerIndex].role.toLowerCase()}.</p>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Initialize the game when page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
